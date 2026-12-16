@@ -1,33 +1,33 @@
-# `Turborepo` Vite starter
+# Tahaqaq 360 (تحقق)
 
-This is a community-maintained example. If you experience a problem, please submit a pull request with a fix. GitHub Issues will be closed.
+Arabic-first fact-checking and media literacy platform.
 
-## Using this example
+**Stack:** .NET 10 (ASP.NET Core, EF Core, Npgsql) · Next.js 16 + TypeScript · PostgreSQL (Supabase in production) · Keycloak · .NET Aspire.
 
-Run the following command:
+## Run it locally
 
-```sh
-npx create-turbo@latest -e with-vite
+Needs: .NET 10 SDK, Node 22 with pnpm, Docker.
+
+```powershell
+# from the repo root
+dotnet tool restore
+pnpm install
+dotnet run --project src/Tahaqaq.AppHost
 ```
 
-## What's inside?
+Open the Aspire dashboard link printed in the console. It starts Postgres, Keycloak (port 8080),
+the API, and the website (http://localhost:3000).
 
-This Turborepo includes the following packages and apps:
+- Public site: http://localhost:3000/ar (English: `/en`)
+- Admin: http://localhost:3000/admin, log in as `admin`, `moderator` or `reader`.
+  The password is the `dev-user-password` parameter in the dashboard.
 
-### Apps and Packages
+## Tests
 
-- `docs`: a vanilla [vite](https://vitejs.dev) ts app
-- `web`: another vanilla [vite](https://vitejs.dev) ts app
-- `@repo/ui`: a stub component & utility library shared by both `web` and `docs` applications
-- `@repo/eslint-config`: shared `eslint` configurations
-- `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
+```powershell
+dotnet test Tahaqaq.slnx --filter "FullyQualifiedName!~IntegrationTests"   # fast
+dotnet test Tahaqaq.slnx --filter "FullyQualifiedName~IntegrationTests"    # needs Docker
+pnpm lint; pnpm typecheck
+```
 
-Each package and app is 100% [TypeScript](https://www.typescriptlang.org/).
-
-### Utilities
-
-This Turborepo has some additional tools already setup for you:
-
-- [TypeScript](https://www.typescriptlang.org/) for static type checking
-- [ESLint](https://eslint.org/) for code linting
-- [Prettier](https://prettier.io) for code formatting
+See `CLAUDE.md` for the structure and the rules.

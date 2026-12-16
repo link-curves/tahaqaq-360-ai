@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [develop, master]
+  pull_request:
+
+jobs:
+  backend:
+    name: Backend (.NET)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Restore tools and packages
+        run: |
+          dotnet tool restore
+          dotnet restore Tahaqaq.slnx
+
+      - name: Build (warnings are errors)
+        run: dotnet build Tahaqaq.slnx --no-restore -c Release
+
+      - name: Unit tests
+        run: dotnet test Tahaqaq.slnx --no-build -c Release --filter "FullyQualifiedName!~IntegrationTests"
+
+      - name: Integration tests (real Postgres in Docker)
+        run: dotnet test Tahaqaq.slnx --no-build -c Release --filter "FullyQualifiedName~IntegrationTests"
+
+      - name: Every model change has a migration
+        run: dotnet ef migrations has-pending-model-changes --project src/Tahaqaq.Data --no-build --configuration Release
+
+      - name: OpenAPI file is up to date
+        run: git diff --exit-code -- packages/api-client/openapi.json
+
+  frontend:
+    name: Frontend (Next.js)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: TypeScript client matches the OpenAPI file
+        run: |
+          pnpm api-client
+          git diff --exit-code -- packages/api-client/src/schema.ts
+
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm --filter web build

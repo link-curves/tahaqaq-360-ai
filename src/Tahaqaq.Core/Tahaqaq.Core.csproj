@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The business: one folder per feature (Services, Helpers, Converters, Models, Interfaces, Constants). -->
+  <ItemGroup>
+    <ProjectReference Include="..\Tahaqaq.Data\Tahaqaq.Data.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,21 @@
+{
+  "name": "@tahaqaq/api-client",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Typed client for the Tahaqaq .NET API. src/schema.ts is generated from openapi.json: never edit it by hand.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "generate": "openapi-typescript ./openapi.json -o ./src/schema.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "openapi-fetch": "0.17.0"
+  },
+  "devDependencies": {
+    "openapi-typescript": "7.13.0",
+    "typescript": "^5"
+  }
+}

@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Tahaqaq.Api/Tahaqaq.Api.csproj" />
+    <Project Path="src/Tahaqaq.AppHost/Tahaqaq.AppHost.csproj" />
+    <Project Path="src/Tahaqaq.Core/Tahaqaq.Core.csproj" />
+    <Project Path="src/Tahaqaq.Data/Tahaqaq.Data.csproj" />
+    <Project Path="src/Tahaqaq.ServiceDefaults/Tahaqaq.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Tahaqaq.Api.Tests/Tahaqaq.Api.Tests.csproj" />
+    <Project Path="tests/Tahaqaq.Core.Tests/Tahaqaq.Core.Tests.csproj" />
+  </Folder>
+</Solution>

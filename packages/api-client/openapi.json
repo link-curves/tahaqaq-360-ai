@@ -1,0 +1,187 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Tahaqaq.Api | v1",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/verdicts": {
+      "get": {
+        "tags": [
+          "Reference"
+        ],
+        "summary": "The 8-step verdict scale in one language (Arabic when the language is missing).",
+        "operationId": "ListVerdicts",
+        "parameters": [
+          {
+            "name": "locale",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/VerdictModel"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me": {
+      "get": {
+        "tags": [
+          "Account"
+        ],
+        "summary": "The logged-in caller and their Tahaqaq roles.",
+        "operationId": "GetCurrentUser",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CurrentUserModel"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CurrentUserModel": {
+        "required": [
+          "id",
+          "name",
+          "email",
+          "roles"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The Keycloak user id (the ticket's `sub`)."
+          },
+          "name": {
+            "type": "string",
+            "description": "Display name, or the email when no name is set."
+          },
+          "email": {
+            "type": "string",
+            "description": "Email address; empty when Keycloak has none."
+          },
+          "roles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Tahaqaq roles the user holds, e.g. `moderator`."
+          }
+        },
+        "description": "Who is calling, as read from their Keycloak ticket.\nExample: `{ \"id\": \"5f1c...\", \"name\": \"Ali\", \"email\": \"ali@...\", \"roles\": [\"admin\"] }`."
+      },
+      "ProblemDetails": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "title": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "status": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "detail": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "instance": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "VerdictModel": {
+        "required": [
+          "code",
+          "label",
+          "description",
+          "position"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Stable code, e.g. `MOSTLY_TRUE`."
+          },
+          "label": {
+            "type": "string",
+            "description": "The badge text in the asked language."
+          },
+          "description": {
+            "type": "string",
+            "description": "The published meaning in the asked language; empty when not written yet."
+          },
+          "position": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Place on the scale, 0 = True.",
+            "format": "int32"
+          }
+        },
+        "description": "One verdict as the API sends it, already in one language.\nExample: `{ \"code\": \"FALSE\", \"label\": \"False\", \"description\": \"...\", \"position\": 4 }`."
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Reference"
+    },
+    {
+      "name": "Account"
+    }
+  ]
+}

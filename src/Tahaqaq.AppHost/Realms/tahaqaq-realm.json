@@ -1,0 +1,178 @@
+{
+  "realm": "tahaqaq",
+  "displayName": "Tahaqaq 360",
+  "enabled": true,
+  "sslRequired": "external",
+  "registrationAllowed": true,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": true,
+  "internationalizationEnabled": true,
+  "supportedLocales": [
+    "ar",
+    "en"
+  ],
+  "defaultLocale": "ar",
+  "accessTokenLifespan": 300,
+  "ssoSessionIdleTimeout": 1800,
+  "bruteForceProtected": true,
+  "roles": {
+    "realm": [
+      {
+        "name": "user",
+        "description": "Any registered reader"
+      },
+      {
+        "name": "moderator",
+        "description": "Reviews submissions and drafts"
+      },
+      {
+        "name": "admin",
+        "description": "Publishes and manages content"
+      },
+      {
+        "name": "super_admin",
+        "description": "Manages staff and settings"
+      },
+      {
+        "name": "offline_access",
+        "description": "Keycloak built-in: offline tokens"
+      },
+      {
+        "name": "uma_authorization",
+        "description": "Keycloak built-in"
+      },
+      {
+        "name": "default-roles-tahaqaq",
+        "description": "Given to every new account: the user role plus Keycloak's defaults",
+        "composite": true,
+        "composites": {
+          "realm": [
+            "user",
+            "offline_access",
+            "uma_authorization"
+          ]
+        }
+      }
+    ]
+  },
+  "defaultRole": {
+    "name": "default-roles-tahaqaq"
+  },
+  "clients": [
+    {
+      "clientId": "tahaqaq-web",
+      "name": "Tahaqaq website (Next.js)",
+      "enabled": true,
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "${TAHAQAQ_WEB_CLIENT_SECRET}",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "implicitFlowEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": [
+        "http://localhost:3000/*"
+      ],
+      "webOrigins": [
+        "http://localhost:3000"
+      ],
+      "attributes": {
+        "post.logout.redirect.uris": "http://localhost:3000/*",
+        "pkce.code.challenge.method": "S256"
+      },
+      "protocolMappers": [
+        {
+          "name": "tahaqaq-api audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.client.audience": "tahaqaq-api",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        },
+        {
+          "name": "flat realm roles",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "config": {
+            "claim.name": "roles",
+            "multivalued": "true",
+            "jsonType.label": "String",
+            "access.token.claim": "true",
+            "id.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "tahaqaq-api",
+      "name": "Tahaqaq API (audience only, no login)",
+      "enabled": true,
+      "publicClient": false,
+      "bearerOnly": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false
+    }
+  ],
+  "users": [
+    {
+      "username": "admin",
+      "email": "admin@tahaqaq.local",
+      "emailVerified": true,
+      "firstName": "Dev",
+      "lastName": "Admin",
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${TAHAQAQ_DEV_USER_PASSWORD}",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "default-roles-tahaqaq",
+        "admin"
+      ]
+    },
+    {
+      "username": "moderator",
+      "email": "moderator@tahaqaq.local",
+      "emailVerified": true,
+      "firstName": "Dev",
+      "lastName": "Moderator",
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${TAHAQAQ_DEV_USER_PASSWORD}",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "default-roles-tahaqaq",
+        "moderator"
+      ]
+    },
+    {
+      "username": "reader",
+      "email": "reader@tahaqaq.local",
+      "emailVerified": true,
+      "firstName": "Dev",
+      "lastName": "Reader",
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${TAHAQAQ_DEV_USER_PASSWORD}",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "default-roles-tahaqaq"
+      ]
+    }
+  ]
+}
